@@ -1,11 +1,12 @@
 resource "azurerm_linux_virtual_machine" "web_vm" {
-   name                = "${local.resource_name_prefix}-vm"
+  for_each            = var.suzuki
+  name                = "${local.resource_name_prefix}-vm${each.key}"
   location            = azurerm_resource_group.myrg.location
   resource_group_name = azurerm_resource_group.myrg.name
-  size                = "Standard_F2"
+  size                = var.vm_size[var.environment] #var.vm_size["dev"] #var.vm_size[var.environment]
   admin_username      = "azureuser"
   network_interface_ids = [
-    azurerm_network_interface.web_nic.id,
+    azurerm_network_interface.web_nic[each.key].id, #like an index value start fom 0
   ]
 
   admin_ssh_key {
@@ -26,5 +27,5 @@ resource "azurerm_linux_virtual_machine" "web_vm" {
     version   = "latest"
   }
   custom_data = filebase64("${path.module}/app/app.sh")
-  tags = local.project_lucky
+  tags        = local.project_lucky
 }
