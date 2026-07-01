@@ -1,4 +1,4 @@
-resource "azurerm_windows_virtual_machine" "web_vm" {
+/*esource "azurerm_windows_virtual_machine" "web_vm" {
 
   name                = "${local.resource_name_prefix}-win11vm"
   location            = azurerm_resource_group.myrg.location
@@ -31,3 +31,4 @@ resource "azurerm_windows_virtual_machine" "web_vm" {
 
   tags = local.project_lucky
 }
+*/

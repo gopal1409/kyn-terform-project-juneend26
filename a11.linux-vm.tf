@@ -1,4 +1,4 @@
-/*resource "azurerm_linux_virtual_machine" "web_vm" {
+resource "azurerm_linux_virtual_machine" "web_vm" {
    name                = "${local.resource_name_prefix}-vm"
   location            = azurerm_resource_group.myrg.location
   resource_group_name = azurerm_resource_group.myrg.name
@@ -27,4 +27,4 @@
   }
   custom_data = filebase64("${path.module}/app/app.sh")
   tags = local.project_lucky
-}*/
+}
